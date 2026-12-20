@@ -1,0 +1,112 @@
+<mxfile host="65bd71144e">
+    <diagram id="c6IsKfbZkATohStd25ob" name="Page-1">
+        <mxGraphModel dx="1094" dy="891" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="2" value="&lt;h1&gt;CsysOS Boot Ablauf&lt;/h1&gt;&lt;p&gt;Dieser Ablauf zeigt den Weg vom Einschalten des PCs bis zum ersten Ausführen von C-Code.&lt;/p&gt;" style="text;html=1;strokeColor=none;fillColor=none;spacing=5;spacingTop=-20;whiteSpace=wrap;overflow=hidden;rounded=0;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="40" width="370" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="3" value="Boot" style="swimlane;startSize=20;horizontal=1;childLayout=flowLayout;flowOrientation=north;resizable=0;interRankCellSpacing=50;containerType=tree;fontSize=12;direction=east;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="130" width="140" height="820" as="geometry"/>
+                </mxCell>
+                <mxCell id="4" value="UEFI Boot" style="whiteSpace=wrap;html=1;" parent="3" vertex="1">
+                    <mxGeometry x="20" y="40" width="100" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="7" value="lädt über Multiboot2" style="whiteSpace=wrap;html=1;" parent="3" vertex="1">
+                    <mxGeometry x="20" y="220" width="100" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="8" value="" style="html=1;rounded=1;curved=0;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;startSize=6;endSize=6;noEdgeStyle=1;orthogonal=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" parent="3" source="48" target="7" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="70" y="182"/>
+                            <mxPoint x="70" y="208"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="16" value="64-bit Longmode Setup" style="whiteSpace=wrap;html=1;" parent="3" vertex="1">
+                    <mxGeometry x="20" y="580" width="100" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="34" value="" style="html=1;rounded=1;curved=0;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;startSize=6;endSize=6;noEdgeStyle=1;orthogonal=1;" parent="3" source="16" target="35" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="930" y="1930" as="sourcePoint"/>
+                        <Array as="points">
+                            <mxPoint x="70" y="632"/>
+                            <mxPoint x="70" y="658"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="35" value="64-bit GDT" style="whiteSpace=wrap;html=1;" parent="3" vertex="1">
+                    <mxGeometry x="20" y="670" width="100" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="36" value="" style="html=1;rounded=1;curved=0;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;startSize=6;endSize=6;noEdgeStyle=1;orthogonal=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" parent="3" source="46" target="37" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="890" y="1940" as="sourcePoint"/>
+                        <Array as="points">
+                            <mxPoint x="70" y="452"/>
+                            <mxPoint x="70" y="478"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="37" value="64-bit Bootstrap Page Tables" style="whiteSpace=wrap;html=1;" parent="3" vertex="1">
+                    <mxGeometry x="20" y="490" width="100" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="43" value="" style="html=1;rounded=1;curved=0;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;startSize=6;endSize=6;noEdgeStyle=1;orthogonal=1;" parent="3" source="7" target="44" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="610" y="1110" as="sourcePoint"/>
+                        <Array as="points">
+                            <mxPoint x="70" y="272"/>
+                            <mxPoint x="70" y="298"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="44" value="Assembler Setup" style="whiteSpace=wrap;html=1;" parent="3" vertex="1">
+                    <mxGeometry x="20" y="310" width="100" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="45" value="" style="html=1;rounded=1;curved=0;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;startSize=6;endSize=6;noEdgeStyle=1;orthogonal=1;" parent="3" source="44" target="46" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="570" y="1120" as="sourcePoint"/>
+                        <Array as="points">
+                            <mxPoint x="70" y="362"/>
+                            <mxPoint x="70" y="388"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="50" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;noEdgeStyle=1;orthogonal=1;" parent="3" source="37" target="16" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="70" y="542"/>
+                            <mxPoint x="70" y="568"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="46" value="Stack / BSS Setup" style="whiteSpace=wrap;html=1;" parent="3" vertex="1">
+                    <mxGeometry x="20" y="400" width="100" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="47" value="" style="edgeStyle=none;html=1;noEdgeStyle=1;orthogonal=1;" parent="3" source="4" target="48" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="70" y="92"/>
+                            <mxPoint x="70" y="118"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="48" value="GRUB" style="whiteSpace=wrap;html=1;" parent="3" vertex="1">
+                    <mxGeometry x="20" y="130" width="100" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="51" value="" style="html=1;rounded=1;curved=0;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;startSize=6;endSize=6;noEdgeStyle=1;orthogonal=1;" parent="3" source="35" target="52" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="370" y="1170" as="sourcePoint"/>
+                        <Array as="points">
+                            <mxPoint x="70" y="722"/>
+                            <mxPoint x="70" y="748"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="52" value="64-bit Far Jump zum C-Code" style="whiteSpace=wrap;html=1;" parent="3" vertex="1">
+                    <mxGeometry x="20" y="760" width="100" height="40" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

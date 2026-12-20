@@ -1,0 +1,15 @@
+# Build-Ausgaben & Objektdateien
+build/
+bin/
+out/
+*.o
+*.bin
+*.elf
+*.iso
+*.img
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store

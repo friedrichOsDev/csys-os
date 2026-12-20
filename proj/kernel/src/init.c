@@ -19,9 +19,8 @@
  * @param info_ptr Pointer to the Multiboot2 Info
  */
 void kernel_init(const uint64_t magic, const uint64_t info_ptr) {
-    UNUSED(magic)
-    UNUSED(info_ptr)
-    ASM("ud2")
+    UNUSED(magic);
+    UNUSED(info_ptr);
 }
 
 #pragma GCC diagnostic pop

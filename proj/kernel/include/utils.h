@@ -11,6 +11,6 @@
 // IWYU pragma: private, include <pch.h>
 
 #undef UNUSED
-#define UNUSED(VAR) (void)VAR;
+#define UNUSED(VAR) (void)VAR
 #undef ASM
-#define ASM(CODE) __asm__ __volatile__(CODE);
+#define ASM(...) __asm__ __volatile__(__VA_ARGS__)

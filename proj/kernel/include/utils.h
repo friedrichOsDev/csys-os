@@ -8,7 +8,6 @@
  */
 
 #pragma once
-// IWYU pragma: private, include <pch.h>
 
 #undef UNUSED
 #define UNUSED(VAR) (void)VAR

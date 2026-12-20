@@ -15,6 +15,5 @@
 #include <stdint.h>
 
 // KERNEL HEADER
-#include "utils.h"
 
 // IWYU pragma: end_exports

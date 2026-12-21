@@ -11,4 +11,5 @@
 
 // IWYU pragma: begin_exports
 #include "io/io.h"
+#include "serial/serial.h"
 // IWYU pragma: end_exports

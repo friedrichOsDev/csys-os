@@ -41,7 +41,7 @@ if(CSYS_ENABLE_ANALYZER)
 endif()
 
 # Precompiled Header
-target_precompile_headers(kernel.elf PRIVATE "${INCLUDE_DIR}/pch.h")
+# target_precompile_headers(kernel.elf PRIVATE "${INCLUDE_DIR}/pch.h")
 
 # Linker-Flags
 target_link_options(kernel.elf PRIVATE

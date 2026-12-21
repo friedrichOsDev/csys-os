@@ -8,7 +8,6 @@
  */
 
 #include <utils.h>
-#include <pch.h>
 #include <arch/arch.h>
 
 #ifdef CSYS_ARCH_X86_64
@@ -24,6 +23,8 @@
 NORETURN static void x86_64_init(const uint64_t magic, const uint64_t info_ptr) {
     UNUSED(magic);
     UNUSED(info_ptr);
+
+    serial_init(COM1); // Bootstrap Logging (until heap is working)
 
     while (true) {
         ASM("cli; hlt");

@@ -13,3 +13,5 @@
 #define UNUSED(VAR) (void)VAR
 #undef ASM
 #define ASM(...) __asm__ __volatile__(__VA_ARGS__)
+#undef NORETURN
+#define NORETURN [[noreturn]]

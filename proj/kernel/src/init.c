@@ -9,10 +9,26 @@
 
 #include <utils.h>
 #include <pch.h>
+#include <arch/arch.h>
 
+#ifdef CSYS_ARCH_X86_64
+    #include <arch/x86_64/x86_64.h>
+#endif
 
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wmissing-prototypes"
+/**
+ * @brief x86_64 Kernel Initialization
+ * 
+ * @param magic Multiboot2 Magic Number
+ * @param info_ptr Pointer to the Multiboot2 Info
+ */
+NORETURN static void x86_64_init(const uint64_t magic, const uint64_t info_ptr) {
+    UNUSED(magic);
+    UNUSED(info_ptr);
+
+    for (;;) {
+        ASM("cli; hlt");
+    }
+}
 
 /**
  * @brief C-Code Entrypoint
@@ -20,9 +36,12 @@
  * @param magic Multiboot2 Magic Number
  * @param info_ptr Pointer to the Multiboot2 Info
  */
-void kernel_init(const uint64_t magic, const uint64_t info_ptr) {
-    UNUSED(magic);
-    UNUSED(info_ptr);
-}
+NORETURN static void kernel_init(const uint64_t magic, const uint64_t info_ptr) {
+    #ifdef CSYS_ARCH_X86_64
+        x86_64_init(magic, info_ptr);
+    #endif
 
-#pragma GCC diagnostic pop
+    for (;;) {
+        ASM("cli; hlt");
+    }
+}

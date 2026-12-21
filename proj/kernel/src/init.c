@@ -36,8 +36,8 @@ NORETURN static void x86_64_init(const uint64_t magic, const uint64_t info_ptr) 
  * @param magic Multiboot2 Magic Number
  * @param info_ptr Pointer to the Multiboot2 Info
  */
-NORETURN MAYBE_UNUSED void kernel_init(const uint64_t magic, const uint64_t info_ptr);
-NORETURN MAYBE_UNUSED void kernel_init(const uint64_t magic, const uint64_t info_ptr) {
+NORETURN void kernel_init(const uint64_t magic, const uint64_t info_ptr);
+NORETURN void kernel_init(const uint64_t magic, const uint64_t info_ptr) {
     #ifdef CSYS_ARCH_X86_64
         x86_64_init(magic, info_ptr);
     #endif

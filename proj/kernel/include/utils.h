@@ -15,5 +15,3 @@
 #define ASM(...) __asm__ __volatile__(__VA_ARGS__)
 #undef NORETURN
 #define NORETURN [[noreturn]]
-#undef MAYBE_UNUSED
-#define MAYBE_UNUSED [[maybe_unused]]

@@ -14,9 +14,7 @@ INPUT                    = proj/kernel/src proj/kernel/include \
                            README.md
 
 RECURSIVE                = YES
-FILE_PATTERNS            = *.h \
-                           *.c \
-                           *.md
+FILE_PATTERNS            = *.h *.c *.md
 
 USE_MDFILE_AS_MAINPAGE   = README.md
 

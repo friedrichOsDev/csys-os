@@ -10,8 +10,7 @@ EXTRACT_PRIVATE          = NO
 EXTRACT_STATIC           = YES
 TYPEDEF_HIDES_STRUCT     = YES
 
-INPUT                    = proj/kernel/src proj/kernel/include \
-                           README.md
+INPUT                    = proj/kernel/src proj/kernel/include docs/user docs/architecture README.md
 
 RECURSIVE                = YES
 FILE_PATTERNS            = *.h *.c *.md

@@ -4,7 +4,7 @@ CsysOS ist das Nachfolgerprojekt von [NanoOS](https://www.github.com/friedrichOs
 
 ## Dokumentation
 
-Es gibt eine Online-Dokumentation via [Github Pages](friedrichosdev.github.io/csys-os)
+Es gibt eine Online-Dokumentation via [Github Pages](https://friedrichosdev.github.io/csys-os)
 
 - [CPU-Support](./docs/user/cpu-support.md)
 - [Hardware-Support](./docs/user/hardware-support.md)

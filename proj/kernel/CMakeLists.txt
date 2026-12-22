@@ -81,7 +81,7 @@ add_custom_target(run
         -cdrom "${ISO_IMAGE}"
         -d int,cpu_reset
         -D "${CMAKE_BINARY_DIR}/qemu.log"
-        -serial stdio
+        -serial "file:${CMAKE_BINARY_DIR}/serial.log"
     DEPENDS iso
     USES_TERMINAL
 )

@@ -24,7 +24,9 @@ NORETURN static void x86_64_init(const uint64_t magic, const uint64_t info_ptr) 
     UNUSED(magic);
     UNUSED(info_ptr);
 
-    serial_init(COM1); // Bootstrap Logging (until heap is working)
+    serial_init(COM1); // Bootstrap Logging (Testing and Debugging only, never a dependency for a part of the kernel)
+
+    
 
     while (true) {
         ASM("cli; hlt");

@@ -1,15 +1,18 @@
 /**
  * @file serial.c
- * @brief Simple Serial Port driver
+ * @brief Simple Serial Port driver (The kernel should boot even without this driver, DEBUGGING only)
  *
  * @author Friedrich Noth (f39597054@gmail.com)
  * @date 2026-12-21
  * @version 0.1
  */
 
+#include <arch/x86_64/x86_64.h>
+
+#ifdef KERNEL_DEBUG_BUILD
+
 #include <stdint.h>
 #include <stdbool.h>
-#include <arch/x86_64/x86_64.h>
 
 enum : uint8_t {
     COM1_BIT = (1U << 0), // 0x01
@@ -59,11 +62,62 @@ static bool serial_is_transmit_empty() {
 }
 
 /**
+ * @brief Probe a UART serial port via internal loopback
+ * 
+ * @param port Target serial port
+ * @return true If present
+ * @return false Otherwise
+ */
+static bool serial_probe_port(uint16_t port) {
+    if (io_inb((uint16_t)(port + 5)) == 0xFF) {
+        return false;
+    }
+
+
+    uint8_t old_ier = io_inb((uint16_t)(port + 1));
+    uint8_t old_lcr = io_inb((uint16_t)(port + 3));
+    uint8_t old_mcr = io_inb((uint16_t)(port + 4));
+
+    io_outb((uint16_t)(port + 3), (uint8_t)(old_lcr & ~0x80));
+    io_outb((uint16_t)(port + 1), 0x00); // Disable IRQs
+
+    io_outb((uint16_t)(port + 3), 0x83); // DLAB = 1, 8N1
+    io_outb((uint16_t)(port + 0), 0x01); // Divisor low = 1
+    io_outb((uint16_t)(port + 1), 0x00); // Divisor high = 0
+    io_outb((uint16_t)(port + 3), 0x03); // DLAB = 0, 8N1
+
+    io_outb((uint16_t)(port + 4), 0x1E); // Loopback + OUT1/OUT2/RTS/DTR
+    (void)io_inb((uint16_t)(port + 0));  // Drop any stale RX byte
+    io_outb((uint16_t)(port + 2), 0x06); // Clear RX/TX FIFOs for clean probe
+    io_outb((uint16_t)(port + 0), 0xAE); // Test byte
+
+    bool ready = false;
+    for (uint32_t i = 0; i < 100000; i++) {
+        if ((io_inb((uint16_t)(port + 5)) & 0x01) != 0) {
+            ready = true;
+            break;
+        }
+    }
+
+    bool ok = ready && (io_inb((uint16_t)(port + 0)) == 0xAE);
+
+    io_outb((uint16_t)(port + 4), old_mcr);
+    io_outb((uint16_t)(port + 3), old_lcr);
+    io_outb((uint16_t)(port + 1), old_ier);
+
+    return ok;
+}
+
+/**
  * @brief Initialize a UART serial port at 115200 8N1
  *
  * @param port Base I/O port to initialize
  */
 void serial_init(serial_port_t port) {
+    if (!serial_probe_port(port)) {
+        return;
+    }
+
     serial_port = port;
 
     io_outb((uint16_t)(port + 1), 0x00); // Disable interrupts
@@ -98,11 +152,18 @@ bool serial_select_port(serial_port_t port) {
  * @param c Character to transmit
  */
 void serial_putc(char c) {
+    if (!serial_is_initialized(serial_port)) {
+        return;
+    }
     if (c == '\n') {
         serial_putc('\r');
     }
-    while (!serial_is_transmit_empty()) {}
-    io_outb(serial_port, (uint8_t)c);
+    for (uint32_t i = 0; i < 100000; i++) {
+        if (serial_is_transmit_empty()) {
+            io_outb((uint16_t)serial_port, (uint8_t)c);
+            return;
+        }
+    }
 }
 
 /**
@@ -157,3 +218,5 @@ void serial_puti(int64_t i) {
         serial_putc(buf[--idx]);
     }
 }
+
+#endif

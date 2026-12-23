@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+/** @brief COM Port Bitmasks for Initialization state */
 enum : uint8_t {
     COM1_BIT = (1U << 0), // 0x01
     COM2_BIT = (1U << 1), // 0x02

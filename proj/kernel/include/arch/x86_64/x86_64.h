@@ -12,4 +12,7 @@
 // IWYU pragma: begin_exports
 #include "io/io.h"
 #include "serial/serial.h"
+#include "cpu/gdt.h"
+#include "cpu/tss.h"
+#include "cpu/cpu.h"
 // IWYU pragma: end_exports
